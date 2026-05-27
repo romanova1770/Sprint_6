@@ -1,5 +1,5 @@
 package pages;
-
+import org.openqa.selenium.JavascriptExecutor; import org.openqa.selenium.WebElement;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -15,12 +15,24 @@ public class MainPage {
         this.driver = driver;
     }
 
-    public void clickOrderButton(int buttonIndex) {
-        if (buttonIndex == 0) {
-            driver.findElement(orderButtonTop).click();
-        } else {
-            driver.findElement(orderButtonBottom).click();
+    private void scrollToElement(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", element);
+        try {
+            Thread.sleep(300);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
+    }
+
+    public void clickOrderButton(int buttonIndex) {
+        WebElement button;
+        if (buttonIndex == 0) {
+            button = driver.findElement(orderButtonTop);
+        } else {
+            button = driver.findElement(orderButtonBottom);
+        }
+        scrollToElement(button);
+        button.click();
     }
 
     public String getAnswerText(int questionIndex) {
